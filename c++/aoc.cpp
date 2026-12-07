@@ -124,6 +124,38 @@ void fulminatingFarmland(string filename) {
     cout << "Max possible steps: " << maxSteps << endl;
 }
 
+unsigned int flatSquares(size_t row, size_t col, int n, int m, const vector<string>& forrest){
+    unsigned int squares = 0;
+    int dist = 0;
+    if(forrest[row][col] == '#' && col != n-1){
+        for(size_t nextTree = 1; nextTree < n-col; nextTree++){
+            if(forrest[row][col+nextTree] == '#'){
+                dist = nextTree; //purely more readable
+                if(row+dist < m && forrest[row+dist][col] == '#' && forrest[row+dist][col+dist] == '#'){
+                    squares++;
+                }
+            }
+        }
+    }
+    return squares;
+}
+
+unsigned int geometricSquares(size_t row, size_t col, int n, int m, const vector<string>& forrest){
+    unsigned int squares = 0;
+    int dist = 0;
+    if(forrest[row][col] == '#' && col != n-1){
+        for(size_t nextTree = 1; nextTree < n-col; nextTree++){
+            if(forrest[row][col+nextTree] == '#'){
+                dist = nextTree; //purely more readable
+                if(row+dist < m && forrest[row+dist][col] == '#' && forrest[row+dist][col+dist] == '#'){
+                    squares++;
+                }
+            }
+        }
+    }
+    return squares;
+}
+
 void foggyForest(string filename) {
     std::vector<string> forrest;
     std::ifstream file(filename);
@@ -132,15 +164,46 @@ void foggyForest(string filename) {
     string treeRow;
     while (file >> treeRow){
         if(n == 0 && m == 0){
-            for(char c : treeRow){
-                n++;
-            }
+            n = treeRow.size();
         }
         forrest.push_back(treeRow);
         m++;
     }
 
     cout << "Size of Forrest: " << m << " x " << n << endl;
+
+    size_t dist = 0;
+    unsigned int treeSquares = 0;
+
+    /*
+    //For preservation sake, but not double running things, this was a part 1 only code
+    for(size_t row = 0; row < m; row++){
+        for(size_t col = 0; col < n; col++){
+            if(forrest[row][col] == '#' && col != n-1){
+                for(size_t nextTree = 1; nextTree < n-col; nextTree++){
+                    if(forrest[row][col+nextTree] == '#'){
+                        dist = nextTree; //purely more readable
+                        if(row+dist < m && forrest[row+dist][col] == '#' && forrest[row+dist][col+dist] == '#'){
+                            treeSquares++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    */
+
+    for(size_t row = 0; row < m-1; row++){
+        for(size_t col = 0; col < n-1; col++){
+            if(col == 0){
+                treeSquares += flatSquares(row, col, n, m, forrest);
+                continue;
+            }
+            treeSquares += geometricSquares(row, col, n, m, forrest);
+        }
+    }
+
+    cout << "Number of Tree Squares: " << treeSquares << endl;
 }
 
 
@@ -167,8 +230,8 @@ int main() {
                 //fulminatingFarmland("../data/test/testDay2.txt");
                 break;
             case '3':
-                //foggyForest("../data/forrest.txt");
-                foggyForest("../data/test/testForrest.txt");
+                foggyForest("../data/forrest.txt");
+                //foggyForest("../data/test/testForrest2.txt");
                 break;
         }
 
