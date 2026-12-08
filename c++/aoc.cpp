@@ -244,6 +244,7 @@ void foggyForest(string filename) {
     cout << "Number of Tree Squares: " << treeSquares << endl;
 }
 
+void perilousPier(string filename) {}
 
 int main() {
     unsigned char day;
@@ -271,6 +272,10 @@ int main() {
                 foggyForest("../data/forrest.txt");
                 //foggyForest("../data/test/testForrest2.txt");
                 //foggyForest("../data/test/testForrestRotated.txt");
+                break;
+            case '4':
+                //perilousPier("../data/barcodes.txt");
+                perilousPier("../data/test/testBarcode.txt");
                 break;
         }
 
