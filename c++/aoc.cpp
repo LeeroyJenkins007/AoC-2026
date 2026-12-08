@@ -3,6 +3,7 @@
 #include <array>
 #include <fstream>
 #include <map>
+#include <tuple>
 #include <unordered_map>
 
 #include "sort.hpp"
@@ -128,6 +129,7 @@ unsigned int flatSquares(size_t row, size_t col, int n, int m, const vector<stri
     unsigned int squares = 0;
     int dist = 0;
     if(forrest[row][col] == '#' && col != n-1){
+        //cout << "Flat anchor at: [" << col << ", " << row << "]" << endl;
         for(size_t nextTree = 1; nextTree < n-col; nextTree++){
             if(forrest[row][col+nextTree] == '#'){
                 dist = nextTree; //purely more readable
@@ -136,22 +138,58 @@ unsigned int flatSquares(size_t row, size_t col, int n, int m, const vector<stri
                 }
             }
         }
+        //cout << "Found " << squares << " squares!" << endl;
     }
     return squares;
 }
 
 unsigned int geometricSquares(size_t row, size_t col, int n, int m, const vector<string>& forrest){
     unsigned int squares = 0;
-    int dist = 0;
+    tuple<int, int> u, v;
+    tuple<size_t, size_t> A, B, C, D;
+
+    int b_x, b_y, c_x, c_y, d_x, d_y;
+
     if(forrest[row][col] == '#' && col != n-1){
-        for(size_t nextTree = 1; nextTree < n-col; nextTree++){
-            if(forrest[row][col+nextTree] == '#'){
-                dist = nextTree; //purely more readable
-                if(row+dist < m && forrest[row+dist][col] == '#' && forrest[row+dist][col+dist] == '#'){
+
+        A = std::make_tuple(col, row);
+        //cout << "Anchor at: [" << std::get<0>(A) << ", " << std::get<1>(A) << "]" << endl;
+
+        for(size_t deltaY = 0; deltaY < m-row; deltaY++){
+            for(size_t deltaX = 1; deltaX < n-col; deltaX++){
+                if(forrest[row+deltaY][col+deltaX] == '#'){
+                    //Found a B
+                    u = std::make_tuple(deltaX, deltaY);
+                    B = std::make_tuple(col + std::get<0>(u), row + std::get<1>(u));
+                    b_x = std::get<0>(B);
+                    b_y = std::get<1>(B);
+                    //cout << "B at: [" << b_x << ", " << b_y << "]" << endl;
+                    //cout << "Sanity Check, B is a " << forrest[b_y][b_x] << endl;
+
+                    //derive C & D
+                    v = std::make_tuple(-deltaY, deltaX);
+                    C = std::make_tuple(col + std::get<0>(v), row + std::get<1>(v));
+                    c_x = std::get<0>(C);
+                    c_y = std::get<1>(C);
+                    //cout << "c_y: " << c_y << " m: " << m << endl;
+                    if(c_x < 0 || c_x > col || c_y >= m || c_y <= row || forrest[c_y][c_x] == '.')
+                        continue;
+                    //cout << "C at: [" << c_x << ", " << c_y << "]" << endl;
+                    //cout << "Sanity Check, C is a " << forrest[c_y][c_x] << endl;
+
+                    D = std::make_tuple(col + std::get<0>(u) + std::get<0>(v), row + std::get<1>(u) + std::get<1>(v));
+                    d_x = std::get<0>(D);
+                    d_y = std::get<1>(D);
+                    if(d_x < 0 || d_x >= n || d_y < b_y || d_y >= m || forrest[d_y][d_x] == '.')
+                        continue;
+                    //cout << "D at: [" << d_x << ", " << d_y << "]" << endl;
+                    //cout << "Sanity Check, D is a " << forrest[d_y][d_x] << endl;
+
                     squares++;
                 }
             }
         }
+        //cout << "Found " << squares << " squares!" << endl;
     }
     return squares;
 }
@@ -232,6 +270,7 @@ int main() {
             case '3':
                 foggyForest("../data/forrest.txt");
                 //foggyForest("../data/test/testForrest2.txt");
+                //foggyForest("../data/test/testForrestRotated.txt");
                 break;
         }
 
