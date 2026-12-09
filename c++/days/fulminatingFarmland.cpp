@@ -7,7 +7,7 @@
 using namespace std;
 
 void fulminatingFarmland(string filename) {
-    cout << "Here in day 2" << endl;
+    cout << "Day 2: Fulminating Farmland!" << endl;
     constexpr int N = 6;
 
     constexpr array<int, 256> indices = []{

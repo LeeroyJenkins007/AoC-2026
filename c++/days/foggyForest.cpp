@@ -76,6 +76,8 @@ void foggyForest(string filename) {
     std::vector<string> forrest;
     std::ifstream file(filename);
 
+    cout << "Day 3: Foggy Forest!" << endl;
+
     int n = 0, m = 0;
     string treeRow;
     while (file >> treeRow){

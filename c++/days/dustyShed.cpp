@@ -13,7 +13,7 @@ using namespace std;
 void dustyShed(string filename) {
     string id;
 
-    cout << "Here in day 1" << endl;
+    cout << "Day 1: Dusty Shed!" << endl;
     ifstream file(filename);
 
     unordered_map<int, int> freq;
