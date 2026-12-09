@@ -17,6 +17,7 @@
 //day 4
 #include "perilousPier.hpp"
 //day 5
+#include "rhythmicFactory.hpp"
 
 using namespace std;
 
@@ -51,6 +52,10 @@ int main() {
                 perilousPier("../data/barcodes.txt", true);
                 //perilousPier("../data/test/testBarcode.txt");
                 //perilousPier("../data/test/testSingleBarcode.txt", true);
+                break;
+            case '5':
+                //rhythmicFactory("../data/microwaveButtons.txt");
+                rhythmicFactory("../data/test/testMicrowaveButtons.txt");
                 break;
         }
 
