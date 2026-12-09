@@ -1,6 +1,7 @@
 #include "perilousPier.hpp"
 
 #include <unordered_map>
+#include <chrono>
 
 using namespace std;
 
@@ -46,6 +47,8 @@ void perilousPier(string filename, bool part2) {
 
     string barcode;
     ifstream file(filename);
+
+    auto start = std::chrono::high_resolution_clock::now();
 
     while(file >> barcode){
         if(part2){
@@ -99,5 +102,8 @@ void perilousPier(string filename, bool part2) {
         DBG("Barcode: " << barcode << " needs a minimum of " << instructionCount << " instructions.");
         totalInstructions += instructionCount;
     }
+    auto end = std::chrono::high_resolution_clock::now();
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
+    cout << "Completed in: " << ms.count() << " ms\n";
     cout << "Total Instructions: " << totalInstructions << endl;
 }
